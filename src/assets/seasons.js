@@ -50,11 +50,12 @@ export const seasons = [
   },
   {
     name: 'Season 8',
+    worldDownloadUrl: 'https://mega.nz/file/l8NF3KxJ#UJ9XuKvVotgUfL2YENH9X9q0SOJbp2QpXOtophkopUI',
     date: { start: 'June 9th, 2023', end: 'September 9th, 2025' },
   },
   {
     name: 'Season 9',
     description: 'Current season, still in progress.',
-    date: { start: 'June 9th, 2023'},
+    date: { start: 'October 10th, 2025'},
   }
 ]
