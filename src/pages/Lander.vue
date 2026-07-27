@@ -1,44 +1,16 @@
 <script setup>
-import Logo from '../components/Logo.vue'
-import LocationMarker from '../components/LocationMarker.vue'
-import SeasonMarker from "../components/SeasonMarker.vue"
-import {onMounted, reactive} from 'vue'
-import {useRenderStore} from "../store/render"
-import JoinTheDiscord from "../components/JoinTheDiscord.vue";
-import Debug from "../components/Debug.vue";
-
-const render = useRenderStore()
-// onMounted(async() => {
-//   await render.onlineOnDiscord()
-// })
-
-onMounted(() => {
-  window.addEventListener('hashchange', onHashChange)
-  console.log('app mounted')
-  // Load map data
-  render.bluemapContainer = document.getElementById('map-container')
-  render.load()
-})
+import Seasons from "../components/Seasons.vue";
 
 </script>
 
+
 <template lang="pug">
-
-.ui-container(v-if="!!render" )
-  header
-    JoinTheDiscord
-
-  //  SeasonMarker
-  main
-    //(@click="render.nextLocation()")
-  footer
-    LocationMarker
-
-
-  Debug(v-if="render.debug")
+.ui-container
+  h1 Welcome to Elkia
+  h2 The exclusive online gaming club with a focus on Minecraft.
+  p We are a community of gamers who are passionate about gaming and we are always looking for new members to join our ranks.
+  Seasons
 </template>
-
-
 <style scoped lang="stylus">
 @import '../styles/media.styl'
 

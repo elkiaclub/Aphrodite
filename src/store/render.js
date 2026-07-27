@@ -2,10 +2,27 @@
 // this gets injected the bluemapContainer DOMelement value whenever the app is loaded
 import { defineStore } from 'pinia'
 import { seasons } from "../assets/seasons"
-import { shuffle } from "../js/shuffleArray"
+
 //import { AnimationManager } from "../js/AnimationManager"
-import { BlueMapApp } from "../js/BlueMapRenderer"
-import axios from 'axios'
+// https://bost.ocks.org/mike/shuffle/
+// Fisher–Yates Shuffle
+function shuffle(array) {
+  let m = array.length, t, i;
+
+  // While there remain elements to shuffle…
+  while (m) {
+
+    // Pick a remaining element…
+    i = Math.floor(Math.random() * m--);
+
+    // And swap it with the current element.
+    t = array[m];
+    array[m] = array[i];
+    array[i] = t;
+  }
+
+  return array;
+}
 
 const validSeasons = seasons.filter(season => !!season.dataUrl && !!season.locations) // find seasons with valid dataUrl and markers
 
