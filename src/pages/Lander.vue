@@ -11,21 +11,29 @@ const render = useRenderStore()
 // onMounted(async() => {
 //   await render.onlineOnDiscord()
 // })
+
+onMounted(() => {
+  window.addEventListener('hashchange', onHashChange)
+  console.log('app mounted')
+  // Load map data
+  render.bluemapContainer = document.getElementById('map-container')
+  render.load()
+})
+
 </script>
 
 <template lang="pug">
 
 .ui-container(v-if="!!render" )
-  //| {{ render.season }}
-  //header
-  //  SeasonMarker
+  header
+    JoinTheDiscord
 
+  //  SeasonMarker
   main
     //(@click="render.nextLocation()")
-    Logo
-    JoinTheDiscord
   footer
     LocationMarker
+
 
   Debug(v-if="render.debug")
 </template>

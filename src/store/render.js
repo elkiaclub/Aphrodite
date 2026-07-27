@@ -3,7 +3,7 @@
 import { defineStore } from 'pinia'
 import { seasons } from "../assets/seasons"
 import { shuffle } from "../js/shuffleArray"
-import { AnimationManager } from "../js/AnimationManager"
+//import { AnimationManager } from "../js/AnimationManager"
 import { BlueMapApp } from "../js/BlueMapRenderer"
 import axios from 'axios'
 
@@ -46,7 +46,7 @@ export const useRenderStore = defineStore({
       await this.updateMap(this.season)
       console.log('~~bluemap loaded~~')
       // starts the animation
-      this.bluemap.update()
+      await this.bluemap.update()
     },
     shuffleLocations() {
       if (this.state.season.locations) {

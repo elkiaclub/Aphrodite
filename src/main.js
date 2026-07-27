@@ -2,9 +2,13 @@ import { createApp } from 'vue'
 import App from './App.vue'
 //import './registerServiceWorker'
 import { createPinia } from 'pinia'
+import {router} from "./router";
 
 try {
   const app = createApp(App)
+
+  // Use router
+  app.use(router)
 
   // Use store
   app.use(createPinia())

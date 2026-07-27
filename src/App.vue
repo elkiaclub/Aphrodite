@@ -1,21 +1,9 @@
 <script setup>
-import Lander from './pages/Lander.vue'
-import {onMounted} from 'vue'
-
-import {useRenderStore} from "./store/render";
-const render = useRenderStore()
-
-onMounted(() => {
-  console.log('app mounted')
-  // Load map data
-  render.bluemapContainer = document.getElementById('map-container')
-  render.load()
-})
 
 </script>
 
 <template lang="pug">
-Lander
+router-view
 </template>
 
 <style lang="stylus">

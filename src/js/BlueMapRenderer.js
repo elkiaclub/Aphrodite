@@ -179,7 +179,7 @@ export class BlueMapApp {
 
   async getSettings () {
     if (!this.settings) {
-      this.settings = await this.loadSettings()
+      this.settings = await this.loadSettings() || {}
     }
 
     return this.settings
