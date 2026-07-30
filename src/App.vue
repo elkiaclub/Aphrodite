@@ -19,17 +19,14 @@ html
   box-sizing border-box
 html, body
   min-height 100%
-  height 100%
   display block
   min-width 420px
 #app
-  min-height 100%
+  min-height 100svh
   min-width 420px
-  height 100%
+  height auto
   width 100%
-  position absolute
-  top: 0
-  left: 0
+  position relative
   z-index 2
   animation fadeIn ease-in-out .8s
 @keyframes fadeIn

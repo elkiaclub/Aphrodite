@@ -9,14 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "pinia": "^4.0.2",
     "vue": "^3.5.39",
-    "vue-router": "^5.2.0",
-    "pinia": "^4.0.2"
+    "vue-router": "^5.2.0"
   },
   "devDependencies": {
     "@types/node": "^24.13.2",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vue/tsconfig": "^0.9.1",
+    "naive-ui": "^2.44.1",
     "pug": "^3.0.4",
     "stylus": "^0.64.0",
     "typescript": "~6.0.2",
