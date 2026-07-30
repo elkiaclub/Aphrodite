@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { seasons } from '../assets/seasons'
 
 interface SeasonSummary {
@@ -8,6 +9,7 @@ interface SeasonSummary {
 }
 
 const currentSeason = seasons.at(-1)
+const displaySeasons = computed(() => [...seasons].reverse())
 const seasonSlug = (season: SeasonSummary) => season.name.toLowerCase().replace(/\s+/g, '-')
 
 const seasonDates = (season: SeasonSummary) => {
@@ -24,7 +26,7 @@ section.seasons(aria-labelledby="seasons-heading")
   p.seasons__intro When the server map is reset, a season ends and its world download is published. Browse the current and previous seasons below.
   .seasons__grid
     RouterLink.season-card(
-      v-for="season in seasons"
+      v-for="season in displaySeasons"
       :key="season.name"
       :to="{ name: 'season', params: { season: seasonSlug(season) } }"
     )

@@ -5,7 +5,8 @@ import { s4markers } from './s4markers'
 import { s5markers } from './s5markers'
 import { s6markers } from './s6markers'
 import { s7markers } from './s7markers'
-
+import { s8markers } from './s8markers'
+import { s9markers } from './s9markers'
 
 export const seasons = [
   {
@@ -51,11 +52,13 @@ export const seasons = [
   {
     name: 'Season 8',
     worldDownloadUrl: 'https://mega.nz/file/l8NF3KxJ#UJ9XuKvVotgUfL2YENH9X9q0SOJbp2QpXOtophkopUI',
+    //locations: s8markers,
     date: { start: 'June 9th, 2023', end: 'September 9th, 2025' },
   },
   {
     name: 'Season 9',
     description: 'Current season, still in progress.',
+    //locations: s9markers,
     date: { start: 'October 10th, 2025'},
   }
 ]

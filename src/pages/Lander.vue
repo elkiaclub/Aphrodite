@@ -53,8 +53,7 @@ const datapacks = [
     a.brand(href="#top" aria-label="Elkia home")
       img.brand__mark(src="../assets/logo_without_text.svg" alt="")
       span ELKIA
-    a.nav__link(href="#server") Server info
-    a.nav__cta(href="#features") Explore features
+    router-link(to="/seasons").nav__cta Explore previous seasons
 
   main#top.content
     header.hero
@@ -62,15 +61,7 @@ const datapacks = [
       h1.hero__title A world built #[span together.]
       p.hero__copy Elkia is an exclusive online gaming club for people from around the globe, with Minecraft at its heart.
       NFlex.hero__actions(:size="12" wrap)
-        a.button.button--primary(href="#server") Enter season nine
-        a.button.button--ghost(href="#features") See what’s custom
-      NFlex.hero__meta(:size="16" align="center")
-        span.hero__avatars(aria-hidden="true")
-          i E
-          i IX
-          i +
-        p Always looking for good people to join our ranks.
-
+        a.button.button--primary(href="https://discord.gg/DKJwRXQ") Join us on Discord
     section#server.server-card(aria-labelledby="server-title")
       NFlex.server-card__status(:size="9" align="center")
         span.status-dot
