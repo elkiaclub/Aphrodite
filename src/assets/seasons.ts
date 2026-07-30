@@ -8,7 +8,23 @@ import { s7markers } from './s7markers'
 import { s8markers } from './s8markers'
 import { s9markers } from './s9markers'
 
-export const seasons = [
+export interface SeasonLocation {
+  ign: string
+  x: number
+  y: number
+  z: number
+  lore?: string
+}
+
+export interface Season {
+  name: string
+  description?: string
+  date?: { start?: string; end?: string }
+  worldDownloadUrl?: string
+  locations?: SeasonLocation[]
+}
+
+export const seasons: Season[] = [
   {
     name: 'Season 1',
     worldDownloadUrl: 'https://mega.nz/file/LsczlYKR#MdStrFRgQWj43KppPFYxlg4i4ir5O1TX0WGwnIWUYJ4', // partial due to data corruption

@@ -2,7 +2,7 @@
   router-view
 </template>
 
-<script setup>
+<script setup lang="ts">
 
 </script>
 
@@ -15,7 +15,7 @@ html
 *
   margin 0
   padding 0
-* *:before *:after
+*, *:before, *:after
   box-sizing border-box
 html, body
   min-height 100%
