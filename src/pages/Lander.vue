@@ -142,7 +142,7 @@ const datapacks = [
   overflow-x clip
   overflow-y visible
   color var(--ink)
-  background #0b0d0c
+  background #1b1b1e
   font-family Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
 
 .glow

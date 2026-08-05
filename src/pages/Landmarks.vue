@@ -32,7 +32,7 @@ import Seasons from '../components/Seasons.vue'
   min-height 100svh
   overflow-x clip
   color var(--ink)
-  background #0b0d0c
+  background #1b1b1e
   font-family Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
 
 .glow

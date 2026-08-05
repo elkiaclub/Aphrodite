@@ -1,5 +1,5 @@
 # codename: Aphrodite
-| ![Elkia Logo](public/img/icons/icon.svg) |                                                                               |
+| ![Elkia Logo](public/img/icons/icon.svg) | [![Netlify Status](https://api.netlify.com/api/v1/badges/376dffab-604d-44e9-bb14-65ff9d67c8c0/deploy-status)](https://app.netlify.com/projects/elkia/deploys)                                                                              |
 |------------------------------------------|-------------------------------------------------------------------------------|
 | [elkia.club](https://elkia.club)         | live via [Netlify](https://app.netlify.com/sites/elkia/deploys) |
 
