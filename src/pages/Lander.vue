@@ -53,7 +53,9 @@ const datapacks = [
     a.brand(href="#top" aria-label="Elkia home")
       img.brand__mark(src="../assets/logo_without_text.svg" alt="")
       span ELKIA
-    router-link(to="/seasons").nav__cta Explore previous seasons
+    NFlex.nav__links(:size="10" align="center")
+      router-link(to="/rules").nav__link Community rules
+      router-link(to="/seasons").nav__cta Explore previous seasons
 
   main#top.content
     header.hero
@@ -201,6 +203,9 @@ const datapacks = [
   font-size 13px
   text-decoration none
   transition color .2s ease
+
+.nav__links
+  justify-self end
 
 .nav__link:hover, .nav__cta:hover
   color var(--ink)
