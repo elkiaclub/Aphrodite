@@ -2,22 +2,7 @@
 import { computed } from 'vue'
 import { NFlex, NTag } from 'naive-ui'
 import { useRoute } from 'vue-router'
-import { seasons } from '../assets/seasons'
-
-interface SeasonLocation {
-  ign: string
-  x: number
-  y: number
-  z: number
-}
-
-interface Season {
-  name: string
-  description?: string
-  date?: { start?: string; end?: string }
-  worldDownloadUrl?: string
-  locations?: SeasonLocation[]
-}
+import { seasons, type Season } from '../assets/seasons'
 
 const route = useRoute()
 const seasonSlug = (item: Season) => item.name.toLowerCase().replace(/\s+/g, '-')
@@ -93,6 +78,7 @@ const dateRange = computed(() => {
               div
                 dt Z
                 dd {{ location.z }}
+            p.location__lore(v-if="location.lore") {{ location.lore }}
 
       .season__empty(v-if="!season.worldDownloadUrl && !season.locations?.length")
         p.section-label THE STORY CONTINUES
@@ -344,6 +330,12 @@ const dateRange = computed(() => {
   color var(--muted)
   font-family ui-monospace, monospace
   font-size 12px
+
+.location__lore
+  margin 18px 0 0
+  color #c3c4bf
+  line-height 1.6
+  overflow-wrap anywhere
 
 .season__empty, .season-not-found
   margin-top 88px

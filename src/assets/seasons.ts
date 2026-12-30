@@ -28,17 +28,17 @@ export const seasons: Season[] = [
   {
     name: 'Season 1',
     worldDownloadUrl: 'https://mega.nz/file/LsczlYKR#MdStrFRgQWj43KppPFYxlg4i4ir5O1TX0WGwnIWUYJ4', // partial due to data corruption
-    //locations: s1markers,
+    locations: s1markers,
   },
   {
     name: 'Season 2',
     worldDownloadUrl: 'https://mega.nz/file/agMyTAgC#hUBXWbejh2Cv-hnSsPyldX6F3BuDzpPt9iKL-91Kerc',
-    //locations: s2markers,
+    locations: s2markers,
   },
   {
     name: 'Season 3',
     worldDownloadUrl: 'https://mega.nz/file/Ko0RgJCa#cssJoFqgLXr2JmWuMEsBKv0mGvoGBWSGAJNRJYNWAqI',
-    //locations: s3markers,
+    locations: s3markers,
   },
   {
     name: 'Season 4',
@@ -62,13 +62,13 @@ export const seasons: Season[] = [
   {
     name: 'Season 7',
     worldDownloadUrl: 'https://mega.nz/file/EslQAYRB#x5L9CgjeOd4pnfqSzW7sLPUVFeTrGB3FY1bXW1W-yVQ', // open in 1.19 not later
-    //locations: s7markers,
+    locations: s7markers,
     date: { start: 'December 3rd 2021', end:'June 7th, 2023' },
   },
   {
     name: 'Season 8',
     worldDownloadUrl: 'https://mega.nz/file/l8NF3KxJ#UJ9XuKvVotgUfL2YENH9X9q0SOJbp2QpXOtophkopUI',
-    //locations: s8markers,
+    locations: s8markers,
     date: { start: 'June 9th, 2023', end: 'September 9th, 2025' },
   },
   {
