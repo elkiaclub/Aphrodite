@@ -118,7 +118,7 @@ const datapacks = [
           p Live since October 10, 2025 on Minecraft 1.21.10. Resets only happen when the community agrees the time—and the update—are right.
         .server-card__connect
           p.section-label SERVER ADDRESS
-          code 135.148.252.139:29622
+          code 157.85.90.248:21619
           p Java Edition · Fabric + Datapacks
       NFlex.server-card__footer(justify="space-between")
         span Previous worlds remain available to download.
