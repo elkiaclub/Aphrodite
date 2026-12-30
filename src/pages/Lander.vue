@@ -10,6 +10,10 @@ import heroVideo from '../assets/elkia.club_screenshots.mp4'
 
 const videoReady = ref(false)
 
+const setVideoPlaybackSpeed = (event: Event) => {
+  (event.currentTarget as HTMLVideoElement).playbackRate = 0.1
+}
+
 const features = [
   'No enderman griefing',
   'Firespread is disabled',
@@ -99,6 +103,7 @@ const datapacks = [
           muted
           loop
           playsinline
+          @loadedmetadata="setVideoPlaybackSpeed"
           @loadeddata="videoReady = true"
           @error="videoReady = false"
         )
