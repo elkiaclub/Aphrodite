@@ -22,6 +22,7 @@ const seasonDates = (season: SeasonSummary) => {
 
 <template lang="pug">
 section.seasons(aria-labelledby="seasons-heading")
+  p.seasons__eyebrow A LITTLE PIECE OF ELKIA HISTORY
   h2#seasons-heading Seasons
   p.seasons__intro When the server map is reset, a season ends and its world download is published. Browse the current and previous seasons below.
   .seasons__grid

@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import {
   NCollapse,
   NCollapseItem,
   NFlex,
   NTag,
 } from 'naive-ui'
+import heroVideo from '../assets/elkia.club_screenshots.mp4'
+
+const videoReady = ref(false)
 
 const features = [
   'No enderman griefing',
@@ -59,11 +63,45 @@ const datapacks = [
 
   main#top.content
     header.hero
-      p.eyebrow PRIVATE MINECRAFT COMMUNITY
-      h1.hero__title A world built #[span together.]
-      p.hero__copy Elkia is an exclusive online gaming club for people from around the globe, with Minecraft at its heart.
-      NFlex.hero__actions(:size="12" wrap)
-        a.button.button--primary(href="https://discord.gg/DKJwRXQ") Join us on Discord
+      .hero__content
+        p.eyebrow PRIVATE MINECRAFT COMMUNITY
+        h1.hero__title A world built #[span together.]
+        p.hero__copy Elkia is an exclusive online gaming club for people from around the globe, with Minecraft at its heart.
+        NFlex.hero__actions(:size="12" wrap)
+          a.button.button--primary(href="https://discord.gg/DKJwRXQ") Join us on Discord #[span(aria-hidden="true") ↗]
+          a.button.button--secondary(href="#server") Explore the server #[span(aria-hidden="true") ↓]
+        .hero__welcome
+          span.hero__welcome-icon(aria-hidden="true") ✦
+          span A little corner of the internet, made for you.
+      .hero__art(:class="{ 'hero__art--video-ready': videoReady }")
+        .hero__illustration(aria-hidden="true")
+          .hero__art-shine
+          .hero__sun
+          .hero__cloud.hero__cloud--one
+          .hero__cloud.hero__cloud--two
+          .hero__hill.hero__hill--back
+          .hero__hill.hero__hill--front
+          .hero__water
+          .hero__tree.hero__tree--one
+            i
+          .hero__tree.hero__tree--two
+            i
+          .hero__art-label
+            span ✦ YOUR WORLD AWAITS
+            strong Made to play,#[br] made to belong.
+          .hero__bubble.hero__bubble--one
+          .hero__bubble.hero__bubble--two
+        video.hero__video(
+          :src="heroVideo"
+          :class="{ 'hero__video--ready': videoReady }"
+          aria-hidden="true"
+          autoplay
+          muted
+          loop
+          playsinline
+          @loadeddata="videoReady = true"
+          @error="videoReady = false"
+        )
     section#server.server-card(aria-labelledby="server-title")
       NFlex.server-card__status(:size="9" align="center")
         span.status-dot

@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=420px,initial-scale=1.0">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
         <!-- Preload stuff -->
         <link rel="dns-prefetch" href="//elkia.club">
@@ -20,23 +20,31 @@
         <link rel="manifest" href="/img/icons/site.webmanifest?v=3">
         <link rel="mask-icon" href="/img/icons/safari-pinned-tab.svg?v=3" color="#477bff">
         <link rel="shortcut icon" href="/img/icons/favicon.ico?v=3">
-        <meta name="msapplication-TileColor" content="#fff07c">
+        <meta name="msapplication-TileColor" content="#1b1b1e">
         <meta name="msapplication-TileImage" content="/img/icons/mstile-144x144.png?v=3">
         <meta name="msapplication-config" content="/img/icons/browserconfig.xml?v=3">
-        <meta name="theme-color" content="#fff07c">
+        <meta name="theme-color" content="#1b1b1e">
 
         <meta name="apple-mobile-web-app-title" content="Elkia  - Minecraft Server">
         <meta name="application-name" content="Elkia  - Minecraft Server">
 
         <!-- Title -->
-        <title>elkia.club</title>
-        <meta name="description" content="slightly above average">
+        <title>Elkia | Private Minecraft Community</title>
+        <meta name="description" content="Elkia is a private Minecraft community. Explore our Java Edition server, community guidelines, and previous worlds.">
 
         <!-- More tags -->
-        <meta property="og:title" content="elkia.club" />
-        <meta property="og:description" content="slightly above average" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Elkia" />
+        <meta property="og:title" content="Elkia | Private Minecraft Community" />
+        <meta property="og:description" content="Explore Elkia's Minecraft community, Java Edition server, and previous worlds." />
         <meta property="og:image" content="https://elkia.club/img/icons/icon.png" />
+        <meta property="og:image:alt" content="Elkia logo" />
         <meta property="og:video" content="https://cdn.discordapp.com/attachments/247684180895465472/881674066321350666/elkia.club_screenshots.mp4" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Elkia | Private Minecraft Community" />
+        <meta name="twitter:description" content="Explore Elkia's Minecraft community, Java Edition server, and previous worlds." />
+        <meta name="twitter:image" content="https://elkia.club/img/icons/icon.png" />
+        <meta name="twitter:image:alt" content="Elkia logo" />
 
         <!-- Loader animation-->
         <style>
@@ -55,49 +63,75 @@
           }
           .loader{
               font-family: "Trebuchet MS", Helvetica, sans-serif;
-              color: #4d5259;
-              font-size: 1.8em;
-              width: 60vw;
+              color: #f3f4f6;
+              font-size: clamp(1rem, 3vw, 1.35rem);
+              width: min(60vw, 640px);
           }
           .loadingBar {
-              border: 1px solid rgb(54, 57, 62);
-              height: 100%;
+              position: relative;
+              display: grid;
+              place-items: center;
+              overflow: hidden;
+              border: 1px solid rgba(71, 123, 255, .55);
+              border-radius: 12px;
               min-height: 10vh;
               width: 100%;
-              background-image: linear-gradient(90deg, rgba(174,85,85,1) 0%, rgba(174,85,85,1) 0%, rgba(174,85,85,1) 20%, rgba(176,115,79,1) 20%, rgba(176,115,79,1) 40%, rgba(185,162,94,1) 40%, rgba(185,162,94,1) 60%, rgba(145,209,171,1) 60%, rgba(145,209,171,1) 80%, rgba(114,153,255,1) 80%, rgba(114,153,255,1) 100%);
-              background-repeat:repeat-x;
-              background-position:0px 0px;
-              animation: gradient 1.2s ease-in-out infinite;
+              background: #232833;
+              box-shadow: 0 12px 40px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .05);
           }
-          .loadingBar p {
-              padding: 3px;
-          }
-          @keyframes gradient {
-              to {
-                  background-position: -60vw 0;
-              }
-          }
-          noscript {
-              border: 1px solid rgb(54, 57, 62);
-              padding: 10%;
-              box-sizing: border-box;
-              background: #1B1B1E;
-              color: #4d5259;
-              z-index: 99999;
+          .loadingBar::after {
               position: absolute;
               bottom: 0;
-              right: 0;
-              height: 100%;
-              width: 100%;
-              display: flex;
-              justify-content: center;
-              align-items: center;
+              left: 0;
+              width: 42%;
+              height: 4px;
+              content: "";
+              background: linear-gradient(90deg, #477bff, #fff07c);
+              transform: translateX(-100%);
+              animation: loading 1.4s ease-in-out infinite;
           }
-          noscript a {
-              color: #1B1B1E;
-              -webkit-background-clip: text;
-              -webkit-text-fill-color: transparent;
-              background-image: linear-gradient(90deg, rgba(174,85,85,1) 0%, rgba(174,85,85,1) 0%, rgba(174,85,85,1) 20%, rgba(176,115,79,1) 20%, rgba(176,115,79,1) 40%, rgba(185,162,94,1) 40%, rgba(185,162,94,1) 60%, rgba(145,209,171,1) 60%, rgba(145,209,171,1) 80%, rgba(114,153,255,1) 80%, rgba(114,153,255,1) 100%);
+          .loadingBar p {
+              z-index: 1;
+              padding: 20px;
+          }
+          @keyframes loading {
+              to {
+                  transform: translateX(240%);
+              }
+          }
+          @media (prefers-reduced-motion: reduce) {
+              .loadingBar::after {
+                  animation: none;
+                  transform: none;
+              }
+          }
+          .no-js {
+              box-sizing: border-box;
+              max-width: 760px;
+              margin: 0 auto;
+              padding: clamp(32px, 8vw, 80px) 24px;
+              color: #f3f4f6;
+              font-family: "Trebuchet MS", Helvetica, sans-serif;
+              line-height: 1.6;
+          }
+          .no-js h1 {
+              margin-bottom: 16px;
+              font-size: clamp(2.5rem, 8vw, 4rem);
+              line-height: 1.1;
+          }
+          .no-js h2 {
+              margin: 32px 0 8px;
+              color: #fff07c;
+          }
+          .no-js p + p {
+              margin-top: 12px;
+          }
+          .no-js a {
+              color: #fff07c;
+          }
+          .no-js code {
+              color: #9db5ff;
+              overflow-wrap: anywhere;
           }
           #map-container { /* hide map while loading */
               display: none;
@@ -107,7 +141,23 @@
       <body>
       <!-- App fallback -->
       <noscript>
-          <h1><strong>We're sorry but <a href="//elkia.club">elkia.club</a> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></h1>
+          <style>
+              html, body { display: block; height: auto; min-height: 100%; }
+              #app { display: none; }
+          </style>
+          <main class="no-js">
+              <h1>Elkia: a world built together.</h1>
+              <p>Elkia is a private online gaming community for people from around the globe, with Minecraft at its heart.</p>
+              <h2>Our Minecraft server</h2>
+              <p>Play on our Java Edition server, with Fabric and datapacks that thoughtfully expand the vanilla experience.</p>
+              <p>Server address: <code>135.148.252.139:29622</code></p>
+              <h2>Our community</h2>
+              <p>We value respect and acceptance. No griefing, stealing, hacking, or non-consensual PvP.</p>
+              <p><a href="https://discord.gg/DKJwRXQ">Join us on Discord</a> to learn more about the community.</p>
+              <h2>Previous worlds</h2>
+              <p>When a season ends, its world download is published for the community.</p>
+              <p>Enable JavaScript to view the full community guidelines and explore the season archive.</p>
+          </main>
       </noscript>
       <!-- App -->
       <div id="app">
@@ -116,11 +166,11 @@
                   <p>fetching resources...</p>
               </div>
           </div>
-          <footer style="position: absolute; bottom: 3px; color: #4d5259;">
+          <footer style="position: absolute; bottom: 3px; color: #aab1c2;">
               <i>slightly above average</i>
           </footer>
       </div>
 
-      <script type="module" src="/src/main.js"></script>
+      <script type="module" src="/src/main.ts"></script>
       </body>
       </html>

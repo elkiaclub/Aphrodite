@@ -1,0 +1,494 @@
+:root {
+  color-scheme: dark;
+  --aero-ink: #f3f4f6;
+  --aero-muted: #aab1c2;
+  --aero-blue: #477bff;
+  --aero-line: rgba(139, 158, 197, .22);
+  --aero-glass: rgba(35, 39, 50, .82);
+  --aero-shadow: 0 16px 38px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #1b1b1e;
+}
+
+#app :focus-visible {
+  outline: 3px solid #fff07c;
+  outline-offset: 4px;
+}
+
+#app .lander,
+#app .rules-page,
+#app .landmarks,
+#app .season-page {
+  --ink: var(--aero-ink);
+  --muted: var(--aero-muted);
+  --line: var(--aero-line);
+  --lime: #fff07c;
+  color: var(--aero-ink);
+  background:
+    radial-gradient(ellipse at 86% 4%, rgba(71, 123, 255, .16), transparent 28%),
+    radial-gradient(ellipse at 5% 34%, rgba(255, 240, 124, .045), transparent 32%),
+    linear-gradient(180deg, #1b1b1e 0, #20232c 610px, #1b1b1e 100%);
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+#app .glow {
+  display: none;
+}
+
+#app .nav,
+#app .content,
+#app .footer {
+  max-width: 1200px;
+}
+
+#app .nav {
+  min-height: 92px;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  border-bottom: 1px solid var(--aero-line);
+}
+
+#app .rules-page .nav,
+#app .season-page .nav {
+  grid-template-columns: 1fr auto auto;
+}
+
+#app .brand {
+  color: var(--aero-ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+#app .brand__mark {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  object-fit: cover;
+  border: 1px solid rgba(255, 240, 124, .5);
+  border-radius: 12px;
+  background: #1b1b1e;
+  box-shadow: 0 3px 12px rgba(71, 123, 255, .28);
+}
+
+#app .nav__links {
+  gap: 24px !important;
+}
+
+#app .nav__link,
+#app .footer__link {
+  display: inline-flex;
+  color: #c1c7d4;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#app .nav__link:hover,
+#app .footer__link:hover {
+  color: #fff07c;
+}
+
+#app .nav__cta,
+#app .nav__tag,
+#app .current-tag,
+#app .collapse-tag {
+  color: #e5e8f0;
+  border: 1px solid rgba(139, 158, 197, .28);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #303541, #252933);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .06);
+  font-weight: 700;
+}
+
+#app .nav__cta {
+  padding: 11px 18px;
+  color: #fff07c;
+  text-decoration: none;
+}
+
+#app .nav__cta:hover {
+  border-color: #fff07c;
+  background: #303541;
+}
+
+#app .eyebrow,
+#app .section-label,
+#app .seasons__eyebrow {
+  color: #fff07c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+#app .hero__title,
+#app .season__title {
+  color: #f3f4f6;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+
+#app .hero__title span {
+  color: #477bff;
+}
+
+#app .hero__copy,
+#app .season__description {
+  color: #b7becc;
+}
+
+/* A little moonlit world for the landing page. */
+#app .lander .hero {
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 90px);
+  max-width: none;
+  padding: 85px 0 90px;
+}
+
+#app .lander .hero__content {
+  min-width: 0;
+}
+
+#app .lander .hero__title {
+  font-size: clamp(58px, 6.7vw, 88px);
+  line-height: .98;
+}
+
+#app .lander .hero__copy {
+  max-width: 530px;
+  margin-top: 26px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+#app .hero__actions {
+  gap: 12px !important;
+  margin-top: 30px;
+}
+
+#app .button,
+#app .download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px 20px;
+  border: 1px solid #7295ff;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(180deg, #426bd2 0%, #365fc7 50%, #294eae 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 5px 16px rgba(35, 75, 181, .32);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+#app .button:hover,
+#app .download-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+#app .button--secondary {
+  border-color: rgba(139, 158, 197, .32);
+  color: #e5e8f0;
+  background: linear-gradient(180deg, #303541, #252933);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 5px 12px rgba(0, 0, 0, .22);
+}
+
+.hero__welcome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 34px;
+  color: #aab1c2;
+  font-size: 12px;
+}
+
+.hero__welcome-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(71, 123, 255, .55);
+  border-radius: 50%;
+  color: #fff07c;
+  background: #252a37;
+}
+
+.hero__art {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  height: 430px;
+  overflow: hidden;
+  border: 7px solid rgba(139, 158, 197, .2);
+  border-radius: 42px;
+  background: linear-gradient(180deg, #17294b 0%, #202c49 48%, #252b3a 100%);
+  box-shadow: 0 26px 55px rgba(0, 0, 0, .38), 0 3px 10px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(71, 123, 255, .22);
+}
+
+.hero__video {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.hero__video--ready { visibility: visible; }
+.hero__art--video-ready .hero__illustration { visibility: hidden; }
+
+.hero__art-shine {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 50%;
+  border-radius: 35px 35px 48% 48%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1), transparent);
+  pointer-events: none;
+}
+
+.hero__sun {
+  position: absolute;
+  top: 45px;
+  right: 68px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #fff07c;
+  box-shadow: 0 0 0 18px rgba(255, 240, 124, .12), 0 0 65px 22px rgba(255, 240, 124, .24);
+}
+
+.hero__cloud {
+  position: absolute;
+  width: 112px;
+  height: 28px;
+  border-radius: 50px;
+  background: rgba(189, 202, 231, .28);
+  box-shadow: 0 5px 18px rgba(71, 123, 255, .1);
+}
+
+.hero__cloud::before,
+.hero__cloud::after {
+  position: absolute;
+  bottom: 8px;
+  content: '';
+  border-radius: 50%;
+  background: inherit;
+}
+
+.hero__cloud::before { left: 18px; width: 40px; height: 40px; }
+.hero__cloud::after { left: 45px; width: 53px; height: 53px; }
+.hero__cloud--one { top: 92px; left: 40px; transform: scale(.85); }
+.hero__cloud--two { top: 170px; right: 10px; transform: scale(.55); opacity: .8; }
+
+.hero__hill {
+  position: absolute;
+  width: 125%;
+  height: 220px;
+  border-radius: 50% 50% 0 0;
+}
+
+.hero__hill--back {
+  right: -38%;
+  bottom: 32px;
+  transform: rotate(-12deg);
+  background: linear-gradient(180deg, #344d8d, #263967);
+}
+
+.hero__hill--front {
+  left: -48%;
+  bottom: -34px;
+  transform: rotate(12deg);
+  background: linear-gradient(180deg, #3c5a9e, #293d70);
+}
+
+.hero__water {
+  position: absolute;
+  right: -12%;
+  bottom: -23%;
+  width: 80%;
+  height: 44%;
+  transform: rotate(-12deg);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #4f80e8, #263e82);
+  box-shadow: inset 0 8px 0 rgba(255, 255, 255, .12);
+}
+
+.hero__tree {
+  position: absolute;
+  bottom: 104px;
+  width: 16px;
+  height: 70px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #46404b, #68606a);
+}
+
+.hero__tree::before,
+.hero__tree::after,
+.hero__tree i {
+  position: absolute;
+  content: '';
+  border-radius: 45%;
+  background: linear-gradient(145deg, #5c82dc, #3554a2);
+  box-shadow: inset 2px 3px 5px rgba(255, 255, 255, .12);
+}
+
+.hero__tree::before { width: 58px; height: 62px; left: -22px; top: -34px; }
+.hero__tree::after { width: 45px; height: 45px; left: -33px; top: -16px; }
+.hero__tree i { width: 43px; height: 43px; left: 6px; top: -12px; }
+.hero__tree--one { left: 19%; }
+.hero__tree--two { right: 16%; bottom: 132px; transform: scale(.7); }
+
+.hero__art-label {
+  position: absolute;
+  z-index: 6;
+  right: 24px;
+  bottom: 24px;
+  padding: 15px 20px;
+  border: 1px solid rgba(139, 158, 197, .3);
+  border-radius: 18px;
+  color: #f3f4f6;
+  background: rgba(27, 30, 39, .82);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  backdrop-filter: blur(12px);
+}
+
+.hero__art-label span { display: block; margin-bottom: 7px; color: #fff07c; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.hero__art-label strong { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.hero__bubble { position: absolute; z-index: 6; border: 1px solid rgba(255, 240, 124, .62); border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgba(255,240,124,.35), rgba(71,123,255,.12) 50%, rgba(71,123,255,.28)); box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+.hero__bubble--one { top: 34px; left: 30px; width: 24px; height: 24px; }
+.hero__bubble--two { top: 72px; left: 64px; width: 13px; height: 13px; }
+
+#app .server-card,
+#app .feature-panel,
+#app .download-card,
+#app .season__empty,
+#app .season-not-found {
+  border: 1px solid rgba(139, 158, 197, .2);
+  border-radius: 24px;
+  background: var(--aero-glass);
+  box-shadow: var(--aero-shadow);
+}
+
+#app .server-card { overflow: hidden; }
+#app .server-card__status { color: #9de0b0; background: linear-gradient(90deg, rgba(42, 112, 82, .34), rgba(32, 75, 66, .34)); }
+#app .status-dot { background: #50c57b; box-shadow: 0 0 0 4px rgba(80, 197, 123, .16); }
+#app .server-card__intro { border-color: var(--aero-line); }
+#app .server-card__connect { background: rgba(20, 24, 33, .54); }
+#app .server-card__connect code { color: #9db5ff; }
+#app .server-card__footer { color: #aab1c2; background: rgba(20, 24, 33, .42); }
+#app .server-card h2,
+#app .features h2,
+#app .datapacks h2,
+#app .download-card h2,
+#app .locations-section h2,
+#app .season__empty h2,
+#app .season-not-found h1 { color: #f3f4f6; font-weight: 700; }
+
+#app .lander-collapse { margin-top: 100px; }
+#app .lander-collapse .n-collapse-item { color: #b7becc; border-color: var(--aero-line); }
+#app .lander-collapse .n-collapse-item__header-main { color: var(--aero-ink); }
+#app .lander-collapse .n-collapse-item-arrow { color: #fff07c; }
+#app .feature-panel { min-height: 0; background: rgba(38, 42, 54, .82); }
+#app .feature-panel--warm { background: rgba(48, 48, 54, .82); }
+#app .feature-panel__number,
+#app .download-card__number,
+#app .location__index { color: #8290ad; }
+#app .feature-panel h3,
+#app .datapack h3 { color: #e8ebf3; font-weight: 700; }
+#app .check-list li { color: #b7becc; }
+#app .check-list li::before { content: '✓'; color: #fff07c; font-weight: 800; }
+#app .datapack-grid { overflow: hidden; border: 1px solid rgba(139, 158, 197, .2); border-radius: 24px; background: rgba(35, 39, 50, .72); box-shadow: var(--aero-shadow); }
+#app .datapack { border-color: var(--aero-line); }
+#app .datapack__top span,
+#app .datapack__author { color: #9db5ff; }
+
+#app .rules-page .hero { padding: 85px 0 70px; }
+#app .rules-rule,
+#app .season__rule { color: #aab1c2; border-color: var(--aero-line); }
+#app .rules-grid { gap: 18px; border: 0; }
+#app .rule-card,
+#app .rule-card:first-child,
+#app .rule-card:hover {
+  border: 1px solid rgba(139, 158, 197, .2);
+  border-radius: 22px;
+  background: rgba(35, 39, 50, .72);
+  box-shadow: var(--aero-shadow);
+}
+#app .rule-card:first-child { background: linear-gradient(135deg, rgba(71, 123, 255, .2), rgba(35, 39, 50, .82)); }
+#app .rule-card__number,
+#app .rule-card__mark { color: #fff07c; }
+#app .rule-card__title { color: #e8ebf3; font-weight: 700; }
+
+#app .seasons-view { padding-top: 85px; }
+#app .seasons__eyebrow { margin-bottom: 18px; }
+#app .seasons-view #seasons-heading { color: #f3f4f6; font-size: clamp(56px, 8vw, 96px); font-weight: 700; }
+#app .seasons-view .seasons__grid { gap: 18px; border: 0; }
+#app .seasons-view .season-card {
+  border: 1px solid rgba(139, 158, 197, .2);
+  border-radius: 22px;
+  color: var(--aero-ink);
+  background: rgba(35, 39, 50, .78);
+  box-shadow: var(--aero-shadow);
+}
+#app .seasons-view .season-card:hover { background: #2c3241; }
+#app .seasons-view .season-card:focus-visible { outline: 3px solid #fff07c; outline-offset: 3px; }
+#app .seasons-view .season-card__title { color: #e8ebf3; font-weight: 700; }
+#app .seasons-view .season-card__status { color: #9de0b0; background: rgba(42, 112, 82, .34); }
+#app .seasons-view .season-card__dates,
+#app .seasons-view .season-card__link { color: #9db5ff; }
+
+#app .season__dates,
+#app .location__coordinates dt { color: #fff07c; }
+#app .locations { gap: 16px; border: 0; }
+#app .location { flex: 1 1 30%; border: 1px solid rgba(139, 158, 197, .2); border-radius: 20px; background: rgba(35, 39, 50, .72); box-shadow: var(--aero-shadow); }
+#app .location__name { color: #e8ebf3; font-weight: 700; overflow-wrap: anywhere; }
+#app .location__coordinates { flex-wrap: wrap; }
+#app .footer { color: #aab1c2; border-color: var(--aero-line); }
+
+@media (max-width: 800px) {
+  #app .nav { min-height: 80px; }
+  #app .lander .hero { grid-template-columns: 1fr; gap: 35px; padding: 65px 0 70px; }
+  #app .lander .hero__title { font-size: clamp(52px, 10vw, 76px); }
+  #app .hero__art { height: 360px; }
+  #app .nav__links { gap: 14px !important; }
+  #app .server-card__intro { border-bottom-color: var(--aero-line); }
+  #app .section-heading > p { flex-basis: auto; }
+  #app .locations { gap: 14px; }
+  #app .location { flex-basis: 45%; }
+}
+
+@media (max-width: 620px) {
+  #app .nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px 0; }
+  #app .nav__links { justify-content: flex-start; width: 100%; }
+  #app .nav__link { display: inline-flex; }
+  #app .nav__cta { padding: 9px 13px; }
+  #app .rules-page .nav__tag,
+  #app .season-page .nav__tag { display: none; }
+  #app .lander .hero { padding: 48px 0 55px; }
+  #app .lander .hero__title,
+  #app .rules-page .hero__title { font-size: clamp(44px, 11vw, 62px); }
+  #app .hero__art { height: 300px; border-radius: 30px; }
+  #app .hero__art-label { right: 14px; bottom: 14px; }
+  #app .server-card__intro,
+  #app .server-card__connect,
+  #app .feature-panel { padding: 26px; }
+  #app .seasons-view .seasons__grid { grid-template-columns: 1fr; }
+  #app .season__title { font-size: clamp(52px, 12vw, 68px); }
+  #app .location { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #app, #app *, #app *::before, #app *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

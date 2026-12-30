@@ -11,7 +11,7 @@
 html
   height 100%
   box-sizing border-box
-  font-family sans-serif;
+  font-family 'Trebuchet MS', 'Segoe UI', sans-serif
 *
   margin 0
   padding 0
@@ -20,10 +20,8 @@ html
 html, body
   min-height 100%
   display block
-  min-width 420px
 #app
   min-height 100svh
-  min-width 420px
   height auto
   width 100%
   position relative
@@ -49,5 +47,7 @@ html, body
     box-shadow: 0 0 15vmin 15vmin rgba(27, 27, 30, 0.5) inset
 *
   &::selection
-    background rgba( 77, 82, 89, 0.75 )
+    background #a9e8ef
 </style>
+
+<style src="./styles/aero.css"></style>
